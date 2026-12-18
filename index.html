@@ -1,0 +1,1620 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>RUG SPA — 地毯焕新计划</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#e8f4f2; --bg2:#d7ecec; --panel:#ffffff; --panel2:#f2f9f8;
+        --ink:#17323a; --ink2:#5b7a80; --line:#cfe3e0;
+        --teal:#0e9594; --teal-d:#0b7473; --aqua:#39c2bb; --coral:#ff7a59; --gold:#f5a623;
+        --shadow:0 10px 30px rgba(16,60,64,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0c2129; --bg2:#0a1a21; --panel:#14313c; --panel2:#102a34;
+          --ink:#e9f5f4; --ink2:#9dbec2; --line:#23505c;
+          --teal:#2ec4b6; --teal-d:#25a394; --aqua:#3fd0c5; --coral:#ff8a6b; --gold:#ffb63d;
+          --shadow:0 10px 30px rgba(0,0,0,.45);
+        }
+      }
+      *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+      html,body{height:100%;}
+      body{
+        margin:0; font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+        color:var(--ink);
+        background:
+          radial-gradient(900px 500px at 85% -10%, rgba(57,194,187,.25), transparent 60%),
+          radial-gradient(700px 420px at -10% 110%, rgba(255,122,89,.16), transparent 60%),
+          linear-gradient(160deg, var(--bg), var(--bg2));
+        overflow-x:hidden;
+      }
+      .display{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif; letter-spacing:.02em;}
+      button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+      .screen{display:none; min-height:100dvh; flex-direction:column;}
+      .screen.active{display:flex;}
+
+      /* ---------- HOME ---------- */
+      .home-wrap{flex:1; width:100%; max-width:560px; margin:0 auto; padding:28px 20px 40px; display:flex; flex-direction:column; align-items:center;}
+      .bubbles{position:relative; width:100%; height:0;}
+      .bubble{position:absolute; border-radius:50%; border:2px solid rgba(255,255,255,.85); background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.95), rgba(160,225,220,.25) 60%); animation:floaty 5s ease-in-out infinite;}
+      @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+      @media (prefers-reduced-motion: reduce){ .bubble{animation:none;} *{transition:none !important;} }
+      .game-title{font-size:clamp(46px,12vw,72px); line-height:1.02; text-align:center; margin:26px 0 2px; color:var(--teal-d); letter-spacing:.04em;}
+      .game-title .accent{color:var(--coral);}
+      .game-subtitle{text-align:center; font-size:clamp(19px,5vw,24px); margin:2px 0 4px; color:var(--ink); font-weight:700; letter-spacing:.35em; text-indent:.35em;}
+      .subtitle{text-align:center; color:var(--ink2); font-size:14px; margin:6px 0 20px;}
+      .hero-carpet{width:100%; max-width:460px; border-radius:24px; box-shadow:var(--shadow); overflow:hidden; border:6px solid var(--panel); background:var(--panel);}
+      .hero-carpet canvas{display:block; width:100%; height:auto;}
+      .hero-caption{display:flex; justify-content:space-between; gap:8px; padding:8px 14px 12px; font-size:13px; color:var(--ink2); background:var(--panel);}
+      .hero-caption b{color:var(--teal-d);}
+      .menu{width:100%; max-width:460px; display:flex; flex-direction:column; gap:12px; margin-top:24px;}
+      .btn{display:flex; align-items:center; justify-content:center; gap:10px; border-radius:999px; padding:14px 22px; font-size:17px; font-weight:700; min-height:52px; transition:transform .12s ease, box-shadow .12s ease, background .12s ease;}
+      .btn:active{transform:scale(.97);}
+      .btn-primary{background:linear-gradient(135deg, var(--aqua), var(--teal)); color:#fff; box-shadow:0 12px 24px rgba(14,149,148,.35); font-size:19px;}
+      .btn-ghost{background:var(--panel); color:var(--ink); box-shadow:var(--shadow); border:1px solid var(--line);}
+      .btn-row{display:flex; gap:12px;}
+      .btn-row .btn{flex:1; font-size:15px; padding:14px 10px;}
+      .btn svg{width:22px; height:22px; flex:none;}
+      .coin-pill{display:inline-flex; align-items:center; gap:6px; background:var(--panel); border:1px solid var(--line); box-shadow:var(--shadow); border-radius:999px; padding:7px 14px; font-weight:900; font-size:15px;}
+      .coin-dot{width:20px; height:20px; border-radius:50%; background:radial-gradient(circle at 35% 32%, #ffe9a8, var(--gold) 65%, #d98a06); display:inline-flex; align-items:center; justify-content:center; color:#8a5a00; font-size:12px; font-weight:900;}
+      .home-top{display:flex; width:100%; max-width:460px; justify-content:space-between; align-items:center;}
+      .icon-btn{width:44px; height:44px; border-radius:50%; background:var(--panel); border:1px solid var(--line); box-shadow:var(--shadow); display:inline-flex; align-items:center; justify-content:center; flex:none;}
+      .icon-btn svg{width:22px; height:22px;}
+      .home-foot{margin-top:26px; color:var(--ink2); font-size:13px; text-align:center; line-height:1.7;}
+
+      /* ---------- GAME ---------- */
+      .game-wrap{flex:1; display:flex; flex-direction:column; width:100%; max-width:1080px; margin:0 auto; padding:10px 12px 14px; gap:10px; min-height:100dvh;}
+      .topbar{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+      .level-chip{background:var(--teal); color:#fff; font-weight:900; font-size:13px; border-radius:999px; padding:9px 14px; box-shadow:var(--shadow); white-space:nowrap;}
+      .progress-wrap{flex:1 1 150px; min-width:130px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 12px; box-shadow:var(--shadow);}
+      .progress-label{display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); font-weight:700; margin-bottom:4px;}
+      .progress-label b{color:var(--teal-d);}
+      .progress-track{height:10px; border-radius:99px; background:var(--bg2); overflow:hidden;}
+      .progress-fill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg, var(--aqua), var(--teal)); transition:width .35s ease;}
+      .finish-btn{background:linear-gradient(135deg,#ffd97a,var(--gold)); color:#6b4400; font-weight:900; border-radius:999px; padding:10px 16px; min-height:44px; box-shadow:var(--shadow); font-size:14px; white-space:nowrap;}
+      .finish-btn:active{transform:scale(.96);}
+      .task-banner{display:flex; align-items:center; gap:10px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:9px 14px; box-shadow:var(--shadow);}
+      .task-step{flex:none; background:var(--teal); color:#fff; font-weight:900; font-size:12px; border-radius:999px; padding:4px 10px;}
+      .task-text{font-weight:700; font-size:15px;}
+      .task-sub{margin-left:auto; font-size:12px; color:var(--ink2); white-space:nowrap;}
+      .stage2d{position:relative; flex:1; min-height:340px; border-radius:22px; overflow:hidden; box-shadow:var(--shadow); background:#b99a72;}
+      #gameCanvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none;}
+      .mode-toggle{position:absolute; top:10px; left:10px; z-index:6; display:flex; gap:4px; background:rgba(255,255,255,.94); border:1px solid var(--line); border-radius:999px; padding:4px; box-shadow:var(--shadow);}
+      .mode-toggle button{border-radius:999px; padding:10px 16px; font-size:14px; font-weight:900; color:var(--ink2); min-height:44px;}
+      .mode-toggle button.on{background:var(--teal); color:#fff;}
+      .stage-btns{position:absolute; top:10px; right:10px; z-index:6; display:flex; flex-direction:column; gap:8px;}
+      .stage-btns .icon-btn{background:rgba(255,255,255,.94); font-size:17px; font-weight:900; color:var(--teal-d);}
+      .mode-hint{position:absolute; right:12px; bottom:10px; z-index:5; background:rgba(16,44,50,.78); color:#eafffb; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; pointer-events:none;}
+      .toolbar{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));}
+      .tool-btn{position:relative; flex:1 1 100px; max-width:180px; min-height:66px; border-radius:18px; background:var(--panel); border:2px solid var(--line); box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:8px 4px; transition:border-color .15s, transform .12s, background .15s;}
+      .tool-btn svg{width:26px; height:26px;}
+      .tool-btn .tname{font-size:13px; font-weight:700;}
+      .tool-btn .tdesc{font-size:11px; color:var(--ink2);}
+      .tool-btn.active{border-color:var(--teal); background:var(--panel2); transform:translateY(-3px);}
+      .tool-btn.recommended{border-color:var(--gold);}
+      .tool-btn.recommended::after{content:"建议"; position:absolute; top:-9px; right:8px; background:var(--gold); color:#6b4400; font-size:10px; font-weight:900; padding:2px 7px; border-radius:99px;}
+      .tool-btn:active{transform:scale(.96);}
+      .toast{position:absolute; left:50%; top:64px; transform:translate(-50%,-16px); background:rgba(16,44,50,.92); color:#eafffb; padding:10px 18px; border-radius:999px; font-weight:700; font-size:14px; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; z-index:7; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis;}
+      .toast.show{opacity:1; transform:translate(-50%,0);}
+      .tut-card{position:absolute; left:12px; bottom:12px; z-index:8; width:min(330px, calc(100% - 24px)); background:rgba(255,255,255,.97); border:1px solid var(--line); border-radius:18px; box-shadow:0 16px 40px rgba(10,40,46,.28); padding:14px 16px; color:var(--ink);}
+      .tut-step{font-size:11px; font-weight:900; color:var(--teal-d); letter-spacing:.12em; margin-bottom:4px;}
+      .tut-text{font-size:15px; font-weight:700; line-height:1.55; min-height:44px;}
+      .tut-btns{display:flex; gap:8px; margin-top:10px;}
+      .tut-btns button{flex:1; border-radius:999px; padding:10px 8px; font-weight:900; font-size:13px; min-height:44px; background:var(--panel2); border:1px solid var(--line); color:var(--ink);}
+      .tut-btns button.primary{background:var(--teal); border-color:var(--teal); color:#fff;}
+
+      /* ---------- MODALS ---------- */
+      .overlay{position:fixed; inset:0; background:rgba(10,30,36,.55); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; padding:16px; z-index:50;}
+      .overlay.show{display:flex;}
+      .modal{background:var(--panel); color:var(--ink); border-radius:26px; width:100%; max-width:620px; max-height:92dvh; overflow-y:auto; padding:22px; box-shadow:0 24px 60px rgba(0,0,0,.3);}
+      .modal h2{margin:0 0 6px; font-size:24px;}
+      .modal .hint{color:var(--ink2); font-size:13px; margin:0 0 14px;}
+      .modal-head{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+      .close-x{width:40px; height:40px; border-radius:50%; background:var(--panel2); border:1px solid var(--line); font-size:18px; line-height:1;}
+      .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px;}
+      .card{border:2px solid var(--line); border-radius:18px; overflow:hidden; background:var(--panel2); text-align:left; padding:0; width:100%; color:var(--ink);}
+      .card canvas{display:block; width:100%; height:auto;}
+      .card .card-body{padding:10px 12px 12px;}
+      .card .card-name{font-weight:900; font-size:15px;}
+      .card .card-meta{font-size:12px; color:var(--ink2); margin-top:2px; line-height:1.5;}
+      .card.playable{cursor:pointer;}
+      .card.playable:active{transform:scale(.98);}
+      .card.locked{opacity:.75;}
+      .card .lock-tag{display:inline-block; margin-top:6px; font-size:11px; font-weight:900; background:var(--bg2); border-radius:99px; padding:3px 9px; color:var(--ink2);}
+      .card .stars{color:var(--gold); font-size:14px; letter-spacing:2px;}
+      .shop-item{display:flex; gap:12px; align-items:center; border:1px solid var(--line); background:var(--panel2); border-radius:18px; padding:12px 14px; margin-bottom:10px;}
+      .shop-item .sicon{width:48px; height:48px; flex:none; border-radius:14px; background:var(--panel); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
+      .shop-item .sicon svg{width:28px; height:28px;}
+      .shop-item .sbody{flex:1; min-width:0;}
+      .shop-item .sname{font-weight:900;}
+      .shop-item .sdesc{font-size:12px; color:var(--ink2); margin-top:2px; line-height:1.5;}
+      .buy-btn{flex:none; border-radius:999px; padding:10px 16px; font-weight:900; background:linear-gradient(135deg,#ffd97a,var(--gold)); color:#6b4400; min-height:44px;}
+      .buy-btn[disabled]{background:var(--bg2); color:var(--ink2); cursor:default;}
+      .set-row{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 2px; border-bottom:1px solid var(--line);}
+      .set-row:last-child{border-bottom:none;}
+      .set-row .slabel{font-weight:700;}
+      .set-row .ssub{font-size:12px; color:var(--ink2);}
+      .switch{position:relative; width:56px; height:32px; flex:none;}
+      .switch input{position:absolute; opacity:0; inset:0; margin:0; cursor:pointer;}
+      .switch .track{position:absolute; inset:0; border-radius:99px; background:var(--bg2); border:1px solid var(--line); transition:background .2s;}
+      .switch .track::after{content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25); transition:left .2s;}
+      .switch input:checked + .track{background:var(--teal);}
+      .switch input:checked + .track::after{left:27px;}
+      input[type=range].vol{flex:1; accent-color:var(--teal); height:36px;}
+
+      /* result */
+      .compare{position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--line); user-select:none; touch-action:none; background:#7a5c43;}
+      .compare canvas{display:block; width:100%; height:auto;}
+      .compare .before-wrap{position:absolute; inset:0; overflow:hidden;}
+      .compare .before-wrap canvas{position:absolute; left:0; top:0; width:100%;}
+      .compare .divider{position:absolute; top:0; bottom:0; width:3px; background:#fff; box-shadow:0 0 10px rgba(0,0,0,.4); pointer-events:none;}
+      .compare .divider::after{content:"◂ ▸"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#fff; color:#17323a; font-size:11px; font-weight:900; border-radius:99px; padding:5px 8px; white-space:nowrap;}
+      .compare .tag{position:absolute; top:10px; font-size:12px; font-weight:900; background:rgba(10,30,36,.65); color:#fff; padding:4px 10px; border-radius:99px; pointer-events:none;}
+      .compare .tag.before{left:10px;} .compare .tag.after{right:10px;}
+      .result-stars{text-align:center; font-size:44px; color:var(--gold); letter-spacing:8px; line-height:1.2; text-shadow:0 3px 0 rgba(217,138,6,.35);}
+      .result-stars .off{color:var(--line); text-shadow:none;}
+      .result-stats{display:flex; gap:10px; margin:14px 0;}
+      .stat{flex:1; background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:10px; text-align:center;}
+      .stat .sv{font-size:20px; font-weight:900; color:var(--teal-d);}
+      .stat .sl{font-size:12px; color:var(--ink2); margin-top:2px;}
+      .modal-btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+      .modal-btns .btn{flex:1 1 140px;}
+      .pause-btns{display:flex; flex-direction:column; gap:10px; margin-top:8px;}
+      @media (max-width:560px){
+        .tool-btn .tdesc{display:none;}
+        .tool-btn{min-height:60px; flex-basis:60px;}
+        .task-sub{display:none;}
+        .game-title{margin-top:16px;}
+        .mode-toggle button{padding:10px 13px;}
+        .level-chip{display:none;}
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ================= HOME ================= -->
+    <section id="screen-home" class="screen active">
+      <div class="home-wrap">
+        <div class="home-top">
+          <span class="coin-pill"><span class="coin-dot">¥</span><span id="homeCoins">0</span></span>
+          <button class="icon-btn" id="homeSoundBtn" aria-label="声音设置">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </button>
+        </div>
+        <div class="bubbles" aria-hidden="true">
+          <span class="bubble" style="width:34px;height:34px;left:6%;top:6px;"></span>
+          <span class="bubble" style="width:20px;height:20px;left:16%;top:38px;animation-delay:.8s;"></span>
+          <span class="bubble" style="width:26px;height:26px;right:10%;top:14px;animation-delay:1.4s;"></span>
+          <span class="bubble" style="width:16px;height:16px;right:22%;top:44px;animation-delay:.4s;"></span>
+        </div>
+        <h1 class="game-title display">RUG <span class="accent">SPA</span></h1>
+        <p class="game-subtitle display">地毯焕新计划</p>
+        <p class="subtitle">2D 伪 3D 沉浸清洁 · 冲、喷、刷、冲、吸、梳，把脏毯子洗到发亮。</p>
+        <div class="hero-carpet">
+          <canvas id="heroCanvas" width="920" height="600"></canvas>
+          <div class="hero-caption"><span>今日待洗：<b id="heroName">普通客厅地毯</b></span><span id="heroMeta">污渍满满，等你拯救</span></div>
+        </div>
+        <nav class="menu">
+          <button class="btn btn-primary" id="startBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+            开始游戏
+          </button>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="levelsBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              关卡选择
+            </button>
+            <button class="btn btn-ghost" id="galleryBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              地毯收藏馆
+            </button>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" id="shopBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 9h-13z"/><path d="M6 7a6 6 0 0 1 12 0"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+              工具商店
+            </button>
+            <button class="btn btn-ghost" id="settingsBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.36.95A7 7 0 0 0 14.1 5.1L13.7 2.6h-3.4L9.9 5.1a7 7 0 0 0-2.4 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95a7 7 0 0 0 2.4 1.44l.4 2.5h3.4l.4-2.5a7 7 0 0 0 2.4-1.44l2.36.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4z"/></svg>
+              设置
+            </button>
+          </div>
+        </nav>
+        <p class="home-foot">清洁模式下按住拖动即可清洗，浏览模式可拖动 / 缩放画面<br/>没有倒计时，不扣分，慢慢洗，洗到舒服为止</p>
+      </div>
+    </section>
+
+    <!-- ================= GAME ================= -->
+    <section id="screen-game" class="screen">
+      <div class="game-wrap">
+        <div class="topbar">
+          <button class="icon-btn" id="backBtn" aria-label="返回首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <span class="level-chip" id="levelChip">第 1 关</span>
+          <span class="coin-pill"><span class="coin-dot">¥</span><span id="gameCoins">0</span></span>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>清洁进度</span><b id="progressPct">0%</b></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <button class="finish-btn" id="finishBtn">完成清洁 ✓</button>
+          <button class="icon-btn" id="soundBtn" aria-label="声音开关">
+            <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+          </button>
+          <button class="icon-btn" id="restartBtn" aria-label="重新开始">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></svg>
+          </button>
+          <button class="icon-btn" id="pauseBtn" aria-label="暂停">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+        </div>
+
+        <div class="task-banner">
+          <span class="task-step" id="taskStep">建议</span>
+          <span class="task-text" id="taskText">用水枪冲掉表面灰尘</span>
+          <span class="task-sub" id="taskSub"></span>
+        </div>
+
+        <div class="stage2d" id="stage2d">
+          <canvas id="gameCanvas"></canvas>
+          <div class="mode-toggle" role="group" aria-label="模式切换">
+            <button id="modeCleanBtn" class="on">清洁模式</button>
+            <button id="modeViewBtn">浏览模式</button>
+          </div>
+          <div class="stage-btns">
+            <button class="icon-btn" id="zoomInBtn" aria-label="放大">＋</button>
+            <button class="icon-btn" id="zoomOutBtn" aria-label="缩小">－</button>
+            <button class="icon-btn" id="resetViewBtn" aria-label="恢复默认视角">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a9 9 0 1 1 2 6"/><path d="M3 4v5h5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="mode-hint" id="modeHint">按住拖动清洁 · 滚轮 / 双指缩放</div>
+          <div class="toast" id="toast"></div>
+          <div class="tut-card" id="tutCard" hidden>
+            <div class="tut-step" id="tutStepLabel">新手教学 1 / 5</div>
+            <div class="tut-text" id="tutText"></div>
+            <div class="tut-btns">
+              <button id="tutSkip">跳过教学</button>
+              <button id="tutNext" class="primary">下一步</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar" id="toolbar"></div>
+      </div>
+    </section>
+
+    <!-- ================= LEVELS ================= -->
+    <div class="overlay" id="levelsModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 class="display">关卡选择</h2>
+          <button class="close-x" data-close="levelsModal" aria-label="关闭">✕</button>
+        </div>
+        <p class="hint">完成一张毯子，解锁下一张。点已解锁的毯子可以直接开洗。</p>
+        <div class="grid" id="levelsGrid"></div>
+      </div>
+    </div>
+
+    <!-- ================= GALLERY ================= -->
+    <div class="overlay" id="galleryModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 class="display">地毯收藏馆</h2>
+          <button class="close-x" data-close="galleryModal" aria-label="关闭">✕</button>
+        </div>
+        <p class="hint">这里收藏你亲手洗干净的毯子，带着最佳成绩和星级。</p>
+        <div class="grid" id="galleryGrid"></div>
+      </div>
+    </div>
+
+    <!-- ================= SHOP ================= -->
+    <div class="overlay" id="shopModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 class="display">工具商店</h2>
+          <button class="close-x" data-close="shopModal" aria-label="关闭">✕</button>
+        </div>
+        <p class="hint">当前金币：<b id="shopCoins">0</b> —— 洗完毯子就能赚钱，升级后洗得更快更爽。</p>
+        <div id="shopList"></div>
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+    <div class="overlay" id="settingsModal">
+      <div class="modal">
+        <div class="modal-head">
+          <h2 class="display">设置</h2>
+          <button class="close-x" data-close="settingsModal" aria-label="关闭">✕</button>
+        </div>
+        <div class="set-row">
+          <div><div class="slabel">背景音乐</div><div class="ssub">轻柔的工作室氛围音乐</div></div>
+          <label class="switch"><input type="checkbox" id="musicToggle" /><span class="track"></span></label>
+        </div>
+        <div class="set-row">
+          <div><div class="slabel">游戏音效</div><div class="ssub">水流、刷洗、泡沫等 ASMR 声音</div></div>
+          <label class="switch"><input type="checkbox" id="soundToggle" checked /><span class="track"></span></label>
+        </div>
+        <div class="set-row">
+          <div style="flex:none"><div class="slabel">音量</div><div class="ssub">拖动调节大小</div></div>
+          <input type="range" class="vol" id="volRange" min="0" max="100" value="80" />
+        </div>
+        <div class="set-row">
+          <div><div class="slabel">试听</div><div class="ssub">点一下听听完成提示音</div></div>
+          <button class="buy-btn" id="testSoundBtn">▶ 试听</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAUSE ================= -->
+    <div class="overlay" id="pauseModal">
+      <div class="modal" style="max-width:400px;">
+        <h2 class="display" style="text-align:center;">休息一下</h2>
+        <p class="hint" style="text-align:center;">毯子不会跑，放心。</p>
+        <div class="pause-btns">
+          <button class="btn btn-primary" id="resumeBtn">继续清洗</button>
+          <button class="btn btn-ghost" id="pauseRestartBtn">重新开始本关</button>
+          <button class="btn btn-ghost" id="pauseHomeBtn">返回首页</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RESULT ================= -->
+    <div class="overlay" id="resultModal">
+      <div class="modal">
+        <h2 class="display" style="text-align:center;">洗干净啦！</h2>
+        <div class="result-stars" id="resultStars"></div>
+        <div class="compare" id="compareBox">
+          <canvas id="afterCanvas" width="960" height="640"></canvas>
+          <div class="before-wrap" id="beforeWrap"><canvas id="beforeCanvas" width="960" height="640"></canvas></div>
+          <div class="divider" id="compareDivider"></div>
+          <span class="tag before">清洗前</span><span class="tag after">清洗后</span>
+        </div>
+        <p class="hint" style="text-align:center;margin-top:8px;">左右拖动，看看前后对比</p>
+        <div class="result-stats">
+          <div class="stat"><div class="sv" id="statClean">0%</div><div class="sl">清洁度</div></div>
+          <div class="stat"><div class="sv" id="statCoins">+0</div><div class="sl">获得金币</div></div>
+          <div class="stat"><div class="sv" id="statTime">0:00</div><div class="sl">用时</div></div>
+        </div>
+        <div class="modal-btns">
+          <button class="btn btn-ghost" id="againBtn">再洗一遍</button>
+          <button class="btn btn-ghost" id="resultHomeBtn">返回首页</button>
+          <button class="btn btn-primary" id="nextBtn">下一关 →</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       RUG SPA — 地毯焕新计划（2D 伪 3D 版）
+       Canvas 2D 俯视清洁模拟：地毯被划分为 GW×GH 网格，
+       每格独立记录 灰尘/污渍/泡沫/湿润/蓬松 五种状态（Float32Array）。
+       画面由离屏画布分层合成：干净图案层 → 污渍层 → 湿润层 → 泡沫层，
+       污渍层/湿润层/泡沫层都由网格状态逐格生成，工具只改接触区域，
+       因此清洁是连续、局部的，绝不是两张图片整体切换。
+       ============================================================ */
+    const $ = (id) => document.getElementById(id);
+    const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+    const lerp = (a, b, t) => a + (b - a) * t;
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    /* ---------------- 污渍类型与关卡 ---------------- */
+    /* type: 0灰尘(仅dust层) 1泥渍 2饮料渍 3油渍 4积垢 5毛发 */
+    const STAIN_TYPES = [
+      { name:"灰尘",   c:[128, 116, 98],  hard:0.6 },
+      { name:"泥渍",   c:[104, 76, 44],   hard:1.0 },
+      { name:"饮料渍", c:[133, 56, 36],   hard:0.8 },
+      { name:"油渍",   c:[46, 40, 32],    hard:1.5 },
+      { name:"积垢",   c:[88, 80, 68],    hard:1.15 },
+      { name:"毛发",   c:[226, 216, 196], hard:0.45 },
+    ];
+    const LEVELS = [
+      { name:"普通客厅地毯", style:"客厅", diff:"简单", dirt:0.55, reward:80, seed:1101,
+        colors:["#c9ab7d","#a37f4e","#7d5a33","#f0e4cb","#5d7355"],
+        stains:[[1,6],[4,4]], task:"棕色泥渍 + 日常灰尘，热热身" },
+      { name:"彩色波斯地毯", style:"波斯纹", diff:"中等", dirt:0.68, reward:120, seed:2202,
+        colors:["#a52a30","#7e1d24","#e8b34b","#f3e3c2","#31456e"],
+        stains:[[3,5],[4,6],[1,3]], task:"复杂花纹 · 局部油渍 · 大面积积灰" },
+      { name:"白色毛绒地毯", style:"毛绒", diff:"中等", dirt:0.60, reward:140, seed:3303, plush:true,
+        colors:["#f3ead9","#e6d9bf","#c9b48c","#fffaf0","#a4553f"],
+        stains:[[2,5],[4,5],[5,5]], task:"灰色污渍 + 饮料渍，绒毛里藏了不少脏东西" },
+      { name:"儿童房卡通地毯", style:"卡通", diff:"困难", dirt:0.78, reward:180, seed:4404,
+        colors:["#7fc7e8","#f6a8c1","#ffe066","#b5e48c","#ff8a5c"],
+        stains:[[2,5],[1,4],[4,4],[5,3]], task:"彩色污渍 + 食物残渣，颜色越鲜艳越难洗" },
+      { name:"高级艺术地毯", style:"艺术", diff:"困难", dirt:0.90, reward:240, seed:5505,
+        colors:["#4b3a75","#322550","#c9a44e","#efe6ff","#7a2e4a"],
+        stains:[[3,5],[2,4],[1,4],[4,5],[5,3]], task:"多种混合污渍，清洁要求最高的一张" },
+    ];
+    const TOOLS = {
+      water:  { name:"高压水枪",   desc:"冲灰 · 冲走泡沫", radius:52 },
+      spray:  { name:"清洁剂喷壶", desc:"喷洒泡沫",       radius:58 },
+      brush:  { name:"清洁刷",     desc:"刷洗分解污渍",   radius:44 },
+      vacuum: { name:"吸水机",     desc:"吸干水分",       radius:54 },
+      fluff:  { name:"绒毛整理器", desc:"梳顺蓬松绒毛",   radius:48 },
+    };
+    const TOOL_ORDER = ["water","spray","brush","vacuum","fluff"];
+    const TOOL_ICONS = {
+      water:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e9594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h11l7-3v4l-7 1H6l-1 6H3z" fill="#bfe9e6"/><path d="M14 12l3 6"/><path d="M18 3.5v.01M21 5.5v.01M21 2v.01"/></svg>',
+      spray:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e9594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h6v12a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 10 20z" fill="#ffe3ef"/><path d="M11 8V5h4v3"/><path d="M13 5V3h6l1 2-4 1"/><circle cx="7" cy="6" r="1.3"/><circle cx="5" cy="10" r="1"/><circle cx="8" cy="11" r=".8"/></svg>',
+      brush:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e9594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="9" rx="2" fill="#ffd9a8"/><path d="M9 11.5v4M12 11.5v5M15 11.5v4M8.5 20c1-1.4 2.2-2 3.5-2s2.5.6 3.5 2"/></svg>',
+      vacuum:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e9594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21h14l-1.2-3.2a2 2 0 0 0-1.9-1.3H8.1a2 2 0 0 0-1.9 1.3z" fill="#d8ecff"/><path d="M12 16.5V9"/><path d="M12 9c0-3 2-4 4.5-4H19"/><path d="M8 6.5a4 4 0 0 1 3-1.7"/></svg>',
+      fluff:'<svg viewBox="0 0 24 24" fill="none" stroke="#0e9594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16"/><path d="M6 4v5M10 4v6M14 4v5M18 4v6"/><path d="M4 14c2.5 2 5 3 8 3s5.5-1 8-3"/><path d="M12 17v3"/></svg>',
+    };
+    const SHOP = [
+      { id:"bigbrush", name:"大号刷头",   desc:"刷子作用范围 +40%，刷洗更带劲", price:150, icon:"brush" },
+      { id:"powergun", name:"强力水枪",   desc:"水枪冲洗力度 +50%", price:200, icon:"water" },
+      { id:"foamplus", name:"泡沫增效剂", desc:"喷壶范围 +35%，起泡更快更密", price:180, icon:"spray" },
+      { id:"turbodry", name:"涡轮吸水机", desc:"吸水速度 +60%，干得更快", price:220, icon:"vacuum" },
+      { id:"softcomb", name:"柔顺护理梳", desc:"整理器范围 +30%，绒毛恢复更快", price:160, icon:"fluff" },
+    ];
+
+    /* ---------------- 全局状态（仅本次会话内有效） ---------------- */
+    const S = {
+      coins: 60, unlocked: 1, best: {}, bestClean: {}, owned: {},
+      sound: true, music: false, volume: 0.8,
+      level: 0, tool: "water", mode: "clean",
+      playing: false, paused: false, finished: false,
+      playTime: 0, tutorialDone: false,
+    };
+    const MS = { dustAvg: 0, stainAvg: 0, foamAvg: 0, wetAvg: 0, fluffAvg: 0, progress: 0 };
+    const INIT = { dirt: 1 };
+
+    /* ============================================================
+       ASMR 音效：Web Audio 实时合成（无外部音频文件）
+       工具声只在按住使用时播放；刷子声随移动速度变化。
+       ============================================================ */
+    const Snd = {
+      ctx: null, master: null, musicBus: null, noiseBuf: null, cur: null, musicNodes: null, musicTimer: null,
+      ensure() {
+        if (this.ctx) { if (this.ctx.state === "suspended") this.ctx.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.master = this.ctx.createGain();
+        this.master.gain.value = S.sound ? S.volume : 0;
+        this.master.connect(this.ctx.destination);
+        this.musicBus = this.ctx.createGain(); this.musicBus.gain.value = 0;
+        this.musicBus.connect(this.ctx.destination);
+        const len = this.ctx.sampleRate * 2;
+        this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+        const d = this.noiseBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        if (S.music) this.startMusic();
+      },
+      applyVolume() {
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        this.master.gain.setTargetAtTime(S.sound ? S.volume : 0, t, 0.03);
+        if (this.musicBus) this.musicBus.gain.setTargetAtTime(S.music ? S.volume * 0.5 : 0, t, 0.1);
+      },
+      noiseSrc() { const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true; return s; },
+      stopTool() {
+        if (!this.cur) return;
+        const c = this.cur, t = this.ctx.currentTime;
+        try { c.gain.gain.setTargetAtTime(0, t, 0.05); } catch (e) {}
+        setTimeout(() => { c.nodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} }); }, 240);
+        this.cur = null;
+      },
+      startTool(tool) {
+        this.ensure(); if (!this.ctx) return;
+        this.stopTool();
+        const ctx = this.ctx, t = ctx.currentTime;
+        const out = ctx.createGain(); out.gain.value = 0; out.connect(this.master);
+        const nodes = [];
+        const noise = this.noiseSrc(); nodes.push(noise);
+        const cur = { gain: out, nodes, filter: null };
+        if (tool === "water") {
+          const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1900; bp.Q.value = 0.7;
+          const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 480;
+          noise.connect(bp); bp.connect(hp); hp.connect(out);
+          out.gain.setTargetAtTime(0.4, t, 0.06); cur.filter = bp;
+        } else if (tool === "spray") {
+          const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3600;
+          noise.connect(hp); hp.connect(out);
+          out.gain.setTargetAtTime(0.13, t, 0.05);
+        } else if (tool === "brush") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 520;
+          noise.connect(lp); lp.connect(out);
+          out.gain.setTargetAtTime(0.26, t, 0.05); cur.filter = lp;
+        } else if (tool === "vacuum") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 330;
+          noise.connect(lp); lp.connect(out);
+          const osc = ctx.createOscillator(); osc.type = "sawtooth"; osc.frequency.value = 86;
+          const og = ctx.createGain(); og.gain.value = 0.05;
+          osc.connect(og); og.connect(out); osc.start(); nodes.push(osc);
+          out.gain.setTargetAtTime(0.3, t, 0.08);
+        } else if (tool === "fluff") {
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 950;
+          noise.connect(lp); lp.connect(out);
+          out.gain.setTargetAtTime(0.13, t, 0.06);
+        }
+        noise.start();
+        this.cur = cur;
+      },
+      setBrushSpeed(v) {
+        if (!this.cur || !this.cur.filter || S.tool !== "brush" || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        this.cur.filter.frequency.setTargetAtTime(420 + v * 1050, t, 0.05);
+        this.cur.gain.gain.setTargetAtTime(0.16 + v * 0.3, t, 0.05);
+      },
+      pop() {
+        this.ensure(); if (!this.ctx || !S.sound) return;
+        const ctx = this.ctx, t = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(700 + Math.random() * 500, t);
+        o.frequency.exponentialRampToValueAtTime(180, t + 0.07);
+        g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+        o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.09);
+      },
+      droplet() {
+        this.ensure(); if (!this.ctx || !S.sound) return;
+        const ctx = this.ctx, t = ctx.currentTime;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(950 + Math.random() * 400, t);
+        o.frequency.exponentialRampToValueAtTime(320, t + 0.09);
+        g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.12);
+      },
+      chime() {
+        this.ensure(); if (!this.ctx) return;
+        const ctx = this.ctx, t = ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = f;
+          const st = t + i * 0.11;
+          g.gain.setValueAtTime(0.0001, st);
+          g.gain.exponentialRampToValueAtTime(0.28, st + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, st + 0.5);
+          o.connect(g); g.connect(this.master); o.start(st); o.stop(st + 0.55);
+        });
+      },
+      coin() {
+        this.ensure(); if (!this.ctx) return;
+        const ctx = this.ctx, t = ctx.currentTime;
+        [1318.5, 1760].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "square"; o.frequency.value = f;
+          const st = t + i * 0.07;
+          g.gain.setValueAtTime(0.07, st); g.gain.exponentialRampToValueAtTime(0.001, st + 0.18);
+          o.connect(g); g.connect(this.master); o.start(st); o.stop(st + 0.2);
+        });
+      },
+      startMusic() {
+        this.ensure(); if (!this.ctx || this.musicNodes) return;
+        const ctx = this.ctx;
+        const g = ctx.createGain(); g.gain.value = 0.5; g.connect(this.musicBus);
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 640; lp.connect(g);
+        const nodes = [g];
+        [220, 277.18, 329.63].forEach((f, i) => {
+          const o = ctx.createOscillator(); o.type = "triangle"; o.frequency.value = f;
+          o.detune.value = i * 4 - 4;
+          const og = ctx.createGain(); og.gain.value = 0.028;
+          o.connect(og); og.connect(lp); o.start(); nodes.push(o);
+        });
+        const scale = [440, 523.25, 587.33, 659.25, 783.99, 880];
+        const pluck = () => {
+          if (!this.musicNodes) return;
+          const t = ctx.currentTime;
+          const o = ctx.createOscillator(), og = ctx.createGain();
+          o.type = "sine"; o.frequency.value = scale[(Math.random() * scale.length) | 0];
+          og.gain.setValueAtTime(0.0001, t);
+          og.gain.exponentialRampToValueAtTime(0.055, t + 0.03);
+          og.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+          o.connect(og); og.connect(this.musicBus); o.start(t); o.stop(t + 1.7);
+        };
+        this.musicTimer = setInterval(pluck, 2600);
+        this.musicNodes = { gain: g, nodes };
+        this.applyVolume();
+      },
+      stopMusic() {
+        if (this.musicTimer) { clearInterval(this.musicTimer); this.musicTimer = null; }
+        if (this.musicNodes) {
+          this.musicNodes.nodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch (e) {} });
+          this.musicNodes = null;
+        }
+        if (this.musicBus && this.ctx) this.musicBus.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+      }
+    };
+    </script>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       地毯图案（程序化绘制到离屏画布）+ 网格清洁状态
+       世界坐标：地毯 RUG_W × RUG_H，网格 GW × GH。
+       ============================================================ */
+    const RUG_W = 760, RUG_H = 520;
+    const GW = 152, GH = 104, N = GW * GH;
+    const CELL_W = RUG_W / GW, CELL_H = RUG_H / GH;
+
+    const mkCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+    function rr(g, x, y, w, h, r) {
+      g.beginPath();
+      g.moveTo(x + r, y);
+      g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+      g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
+      g.closePath();
+    }
+    function star(g, px, py, r, col) {
+      g.fillStyle = col; g.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const a = k / 10 * Math.PI * 2 - Math.PI / 2, rad = k % 2 ? r * 0.45 : r;
+        k === 0 ? g.moveTo(px + Math.cos(a) * rad, py + Math.sin(a) * rad) : g.lineTo(px + Math.cos(a) * rad, py + Math.sin(a) * rad);
+      }
+      g.closePath(); g.fill();
+    }
+    function diamond(g, dx, dy, s, fill) {
+      g.fillStyle = fill; g.beginPath();
+      g.moveTo(dx, dy - s); g.lineTo(dx + s * 0.72, dy); g.lineTo(dx, dy + s); g.lineTo(dx - s * 0.72, dy);
+      g.closePath(); g.fill();
+    }
+    /* 干净地毯图案：五种风格 + 绒毛纤维纹理（种子随机，保证每关一致） */
+    function drawPattern(g, lv, x, y, w, h, seed) {
+      const C = lv.colors, rnd = mulberry32(seed * 7 + 13);
+      g.save(); rr(g, x, y, w, h, 16); g.clip();
+      g.fillStyle = C[0]; g.fillRect(x, y, w, h);
+      if (lv.style === "客厅") {
+        g.strokeStyle = C[1]; g.lineWidth = 10; g.strokeRect(x + 12, y + 12, w - 24, h - 24);
+        g.strokeStyle = C[3]; g.lineWidth = 2.5; g.strokeRect(x + 30, y + 30, w - 60, h - 60);
+        const cols = 5, rows = 3, cw = (w - 90) / cols, ch = (h - 90) / rows;
+        for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+          const px = x + 45 + cw * (i + 0.5), py = y + 45 + ch * (j + 0.5);
+          diamond(g, px, py, ch * 0.34, (i + j) % 2 ? C[2] : C[4]);
+          diamond(g, px, py, ch * 0.17, C[3]);
+        }
+      } else if (lv.style === "波斯纹" || lv.style === "艺术") {
+        if (lv.style === "艺术") {
+          const grad = g.createLinearGradient(x, y, x + w, y + h);
+          grad.addColorStop(0, C[0]); grad.addColorStop(1, C[1]);
+          g.fillStyle = grad; g.fillRect(x, y, w, h);
+        } else {
+          g.fillStyle = C[1]; g.fillRect(x + 14, y + 14, w - 28, h - 28);
+        }
+        g.strokeStyle = C[2]; g.lineWidth = 5; g.strokeRect(x + 26, y + 26, w - 52, h - 52);
+        g.strokeStyle = C[3]; g.lineWidth = 2; g.strokeRect(x + 40, y + 40, w - 80, h - 80);
+        const cx = x + w / 2, cy = y + h / 2;
+        diamond(g, cx, cy, h * 0.30, C[4]); diamond(g, cx, cy, h * 0.22, C[2]); diamond(g, cx, cy, h * 0.13, C[3]);
+        [[x + w * 0.2, y + h * 0.24], [x + w * 0.8, y + h * 0.24], [x + w * 0.2, y + h * 0.76], [x + w * 0.8, y + h * 0.76]].forEach(p => {
+          diamond(g, p[0], p[1], h * 0.09, C[2]);
+          g.fillStyle = C[3]; g.beginPath(); g.arc(p[0], p[1], h * 0.028, 0, 7); g.fill();
+        });
+        g.fillStyle = C[2];
+        for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) {
+          g.beginPath(); g.arc(x + 60 + i * (w - 120) / 8, y + 58 + j * (h - 116) / 5, 3.2, 0, 7); g.fill();
+        }
+        if (lv.style === "艺术") {
+          g.strokeStyle = "rgba(201,164,78,0.35)"; g.lineWidth = 1.6;
+          for (let i = -4; i < 14; i++) { g.beginPath(); g.moveTo(x + i * 52, y + h); g.lineTo(x + i * 52 + h * 0.6, y); g.stroke(); }
+        }
+      } else if (lv.style === "毛绒") {
+        const grad = g.createRadialGradient(x + w / 2, y + h / 2, h * 0.1, x + w / 2, y + h / 2, w * 0.62);
+        grad.addColorStop(0, C[3]); grad.addColorStop(1, C[0]);
+        g.fillStyle = grad; g.fillRect(x, y, w, h);
+        g.strokeStyle = C[2]; g.lineWidth = 3; g.setLineDash([9, 7]);
+        g.strokeRect(x + 22, y + 22, w - 44, h - 44); g.setLineDash([]);
+        g.strokeStyle = "rgba(201,180,140,0.5)"; g.lineWidth = 1.5;
+        g.strokeRect(x + 34, y + 34, w - 68, h - 68);
+      } else if (lv.style === "卡通") {
+        g.fillStyle = C[0]; g.fillRect(x, y, w / 2, h / 2);
+        g.fillStyle = C[1]; g.fillRect(x + w / 2, y, w / 2, h / 2);
+        g.fillStyle = C[3]; g.fillRect(x, y + h / 2, w / 2, h / 2);
+        g.fillStyle = C[2]; g.fillRect(x + w / 2, y + h / 2, w / 2, h / 2);
+        g.globalAlpha = 0.9;
+        const rx = x + w * 0.26, ry = y + h * 0.78;
+        ["#ff6b6b", "#ffa94d", "#ffe066", "#8ce99a", "#66d9e8"].forEach((c, i) => {
+          g.strokeStyle = c; g.lineWidth = 9;
+          g.beginPath(); g.arc(rx, ry, 62 - i * 10, Math.PI, 0); g.stroke();
+        });
+        g.fillStyle = "#ffe066"; g.beginPath(); g.arc(x + w * 0.76, y + h * 0.26, 30, 0, 7); g.fill();
+        g.fillStyle = C[1]; g.beginPath(); g.arc(x + w * 0.76 + 13, y + h * 0.26 - 9, 25, 0, 7); g.fill();
+        star(g, x + w * 0.2, y + h * 0.24, 22, "#fff3bf");
+        star(g, x + w * 0.55, y + h * 0.62, 17, "#ffffff");
+        star(g, x + w * 0.83, y + h * 0.72, 19, "#ffe066");
+        star(g, x + w * 0.42, y + h * 0.36, 12, "#ffffff");
+        g.globalAlpha = 1;
+        g.fillStyle = "rgba(255,255,255,0.75)";
+        [[0.35, 0.55], [0.65, 0.2], [0.12, 0.85], [0.9, 0.45]].forEach(p => {
+          g.beginPath(); g.arc(x + w * p[0], y + h * p[1], 7, 0, 7); g.fill();
+        });
+        g.strokeStyle = "#ffffff"; g.lineWidth = 6; g.strokeRect(x + 8, y + 8, w - 16, h - 16);
+      }
+      /* 绒毛质感：双向细密短纤维 + 噪点（写实俯视的关键） */
+      const step = lv.plush ? 7 : 9;
+      g.lineWidth = 1.1;
+      for (let px = x + 3; px < x + w - 2; px += step) {
+        for (let py = y + 3; py < y + h - 2; py += step) {
+          const jx = (rnd() - 0.5) * 3, jy = (rnd() - 0.5) * 3;
+          const dark = rnd() > 0.5;
+          g.strokeStyle = dark ? "rgba(60,40,20,0.10)" : "rgba(255,255,255,0.10)";
+          g.beginPath();
+          g.moveTo(px + jx, py + jy);
+          g.lineTo(px + jx + (rnd() - 0.5) * 2, py + jy + 3.4 + rnd() * 1.6);
+          g.stroke();
+        }
+      }
+      g.globalAlpha = 0.05; g.fillStyle = "#000";
+      for (let i = 0; i < w * h / 260; i++) g.fillRect(x + rnd() * w, y + rnd() * h, 1.6, 1.6);
+      g.globalAlpha = 1;
+      g.restore();
+    }
+
+    /* ---------------- 网格状态 ---------------- */
+    const G = {
+      dust: new Float32Array(N), stain: new Float32Array(N),
+      foam: new Float32Array(N), wet: new Float32Array(N),
+      fluff: new Float32Array(N),
+      stainType: new Uint8Array(N), hard: new Float32Array(N),
+      foamNoise: new Float32Array(N),
+    };
+    const scratch = new Float32Array(N);
+    let cleanCanvas = null;           // 干净图案离屏画布（世界尺寸）
+    let layerDirty = true;             // 状态层是否需要重建
+
+    function genLevel(idx) {
+      const lv = LEVELS[idx], rnd = mulberry32(lv.seed);
+      G.dust.fill(0); G.stain.fill(0); G.foam.fill(0); G.wet.fill(0); G.fluff.fill(0);
+      G.stainType.fill(0); G.hard.fill(1);
+      for (let i = 0; i < N; i++) G.foamNoise[i] = 0.75 + rnd() * 0.45;
+      /* 基础灰尘：整毯均匀积灰 + 噪点起伏 */
+      for (let gy = 0; gy < GH; gy++) for (let gx = 0; gx < GW; gx++) {
+        const i = gy * GW + gx;
+        const n = Math.sin(gx * 0.11 + lv.seed) * Math.cos(gy * 0.13) * 0.12 + (rnd() - 0.5) * 0.16;
+        G.dust[i] = clamp(lv.dirt * 0.72 + n, 0.05, 1);
+      }
+      /* 污渍斑块：按关卡配置的类型/数量撒斑，带不规则边缘 */
+      const blobs = [];
+      lv.stains.forEach(([type, count]) => {
+        for (let k = 0; k < count; k++) {
+          blobs.push({
+            type, cx: 0.08 + rnd() * 0.84, cy: 0.10 + rnd() * 0.80,
+            r: 0.07 + rnd() * 0.11, str: 0.65 + rnd() * 0.35,
+            wob: rnd() * Math.PI * 2,
+          });
+        }
+      });
+      blobs.forEach(b => {
+        const cx = b.cx * GW, cy = b.cy * GH, r = b.r * GW;
+        const x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(GW - 1, Math.ceil(cx + r));
+        const y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(GH - 1, Math.ceil(cy + r));
+        for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
+          const dx = gx - cx, dy = (gy - cy) * 1.25;
+          const d = Math.sqrt(dx * dx + dy * dy) / r;
+          const edge = 1 + Math.sin(Math.atan2(dy, dx) * 3 + b.wob) * 0.16;
+          if (d > edge) continue;
+          const f = Math.pow(1 - d / edge, 1.4) * b.str;
+          const i = gy * GW + gx;
+          if (f > G.stain[i]) { G.stain[i] = f; G.stainType[i] = b.type; G.hard[i] = STAIN_TYPES[b.type].hard; }
+          G.dust[i] = clamp(G.dust[i] + f * 0.3, 0, 1);
+        }
+      });
+      /* 干净图案离屏画布 */
+      cleanCanvas = mkCanvas(RUG_W, RUG_H);
+      drawPattern(cleanCanvas.getContext("2d"), lv, 0, 0, RUG_W, RUG_H, lv.seed);
+      /* 初始脏污总量（评分基准） */
+      let tot = 0;
+      for (let i = 0; i < N; i++) tot += G.dust[i] * 0.45 + G.stain[i] * 0.55;
+      INIT.dirt = Math.max(1, tot);
+      layerDirty = true;
+      computeMetrics();
+    }
+
+    function computeMetrics() {
+      let d = 0, st = 0, f = 0, w = 0, fl = 0, foamCells = 0;
+      for (let i = 0; i < N; i++) {
+        d += G.dust[i]; st += G.stain[i]; f += G.foam[i]; w += G.wet[i]; fl += G.fluff[i];
+        if (G.foam[i] > 0.25) foamCells++;
+      }
+      MS.dustAvg = d / N; MS.stainAvg = st / N; MS.foamAvg = f / N;
+      MS.wetAvg = w / N; MS.fluffAvg = fl / N; MS.foamCov = foamCells / N * 100;
+      const remain = (d * 0.45 + st * 0.55) / INIT.dirt;
+      const cleanPart = clamp(1 - remain, 0, 1);
+      MS.progress = Math.round(clamp(
+        cleanPart * 0.78 + (1 - clamp(MS.foamAvg * 2.2, 0, 1)) * 0.07 +
+        (1 - clamp(MS.wetAvg * 2.6, 0, 1)) * 0.07 + MS.fluffAvg * 0.08, 0, 1) * 100);
+    }
+
+    /* ---------------- 离屏状态层（网格分辨率，绘制时平滑放大） ---------------- */
+    const dirtC = mkCanvas(GW, GH), wetC = mkCanvas(GW, GH), foamC = mkCanvas(GW, GH);
+    const dirtX = dirtC.getContext("2d"), wetX = wetC.getContext("2d"), foamX = foamC.getContext("2d");
+    const dirtImg = dirtX.createImageData(GW, GH), wetImg = wetX.createImageData(GW, GH), foamImg = foamX.createImageData(GW, GH);
+    function rebuildLayers() {
+      const dd = dirtImg.data, wd = wetImg.data, fd = foamImg.data;
+      for (let i = 0; i < N; i++) {
+        const o = i * 4;
+        const dust = G.dust[i], stain = G.stain[i];
+        const sc = STAIN_TYPES[G.stainType[i]].c;
+        const mix = stain > 0.02 ? clamp(stain / (stain + dust + 0.001), 0, 1) : 0;
+        dd[o]     = lerp(128, sc[0], mix);
+        dd[o + 1] = lerp(116, sc[1], mix);
+        dd[o + 2] = lerp(98,  sc[2], mix);
+        dd[o + 3] = clamp(dust * 0.62 + stain * 1.05, 0, 1) * 235;
+        const wv = G.wet[i];
+        wd[o] = 26; wd[o + 1] = 40; wd[o + 2] = 58;
+        wd[o + 3] = wv * 105;
+        const fv = G.foam[i] * G.foamNoise[i];
+        fd[o] = 248; fd[o + 1] = 252; fd[o + 2] = 255;
+        fd[o + 3] = clamp(fv, 0, 1) * 242;
+      }
+      dirtX.putImageData(dirtImg, 0, 0);
+      wetX.putImageData(wetImg, 0, 0);
+      foamX.putImageData(foamImg, 0, 0);
+      layerDirty = false;
+    }
+
+    /* 泡沫自然扩散：周期性把泡沫向邻居摊开一点（带衰减） */
+    function diffuseFoam() {
+      scratch.set(G.foam);
+      for (let gy = 1; gy < GH - 1; gy++) for (let gx = 1; gx < GW - 1; gx++) {
+        const i = gy * GW + gx, f = G.foam[i];
+        if (f < 0.06) continue;
+        const spread = f * 0.05;
+        const avg = (G.foam[i - 1] + G.foam[i + 1] + G.foam[i - GW] + G.foam[i + GW]) / 4;
+        if (avg < f) {
+          scratch[i] -= spread * 0.6;
+          scratch[i - 1] += spread * 0.22; scratch[i + 1] += spread * 0.22;
+          scratch[i - GW] += spread * 0.22; scratch[i + GW] += spread * 0.22;
+        }
+      }
+      for (let i = 0; i < N; i++) G.foam[i] = clamp(scratch[i], 0, 1);
+      layerDirty = true;
+    }
+    </script>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       主引擎：画布、相机（缩放/平移/重置）、渲染、粒子、工具作用
+       ============================================================ */
+    const stageEl = $("stage2d"), cv = $("gameCanvas"), ctx = cv.getContext("2d");
+    let VW = 0, VH = 0, DPR = 1;
+    function fitCanvas() {
+      const r = stageEl.getBoundingClientRect();
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      VW = Math.max(280, r.width); VH = Math.max(300, r.height);
+      cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+    }
+    new ResizeObserver(() => { fitCanvas(); }).observe(stageEl);
+
+    /* 相机：scale 为相对"默认适配"的倍率，ox/oy 为平移（屏幕像素） */
+    const cam = { scale: 1, ox: 0, oy: 0 };
+    function baseScale() { return Math.min(VW / (RUG_W + 170), VH / (RUG_H + 150)); }
+    function resetView() { cam.scale = 1; cam.ox = 0; cam.oy = 0; }
+    function clampCam() {
+      cam.scale = clamp(cam.scale, 0.55, 3.2);
+      const lim = 320 * cam.scale;
+      cam.ox = clamp(cam.ox, -lim, lim); cam.oy = clamp(cam.oy, -lim, lim);
+    }
+    function zoomAt(cx, cy, factor) {
+      const before = screenToWorld(cx, cy);
+      cam.scale = clamp(cam.scale * factor, 0.55, 3.2);
+      const after = worldToScreen(before.x, before.y);
+      cam.ox += cx - after.x; cam.oy += cy - after.y;
+      clampCam();
+    }
+    function worldToScreen(wx, wy) {
+      const s = baseScale() * cam.scale;
+      return { x: VW / 2 + (wx - RUG_W / 2) * s + cam.ox, y: VH / 2 + (wy - RUG_H / 2) * s + cam.oy };
+    }
+    function screenToWorld(sx, sy) {
+      const s = baseScale() * cam.scale;
+      return { x: (sx - VW / 2 - cam.ox) / s + RUG_W / 2, y: (sy - VH / 2 - cam.oy) / s + RUG_H / 2 };
+    }
+
+    /* ---------------- 粒子系统 ---------------- */
+    const particles = [];
+    function spawnParticles(kind, wx, wy, n, spread) {
+      for (let i = 0; i < n; i++) {
+        if (particles.length > 650) particles.shift();
+        const a = Math.random() * Math.PI * 2, sp = (0.3 + Math.random() * 0.7) * (spread || 60);
+        particles.push({
+          kind, x: wx + (Math.random() - 0.5) * 14, y: wy + (Math.random() - 0.5) * 14,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (kind === "water" ? 26 : 0),
+          life: 1, decay: kind === "water" ? 1.5 + Math.random() : 0.7 + Math.random() * 0.8,
+          r: kind === "foam" ? 2.5 + Math.random() * 5 : 1.2 + Math.random() * 2.4,
+        });
+      }
+    }
+    function stepParticles(dt) {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life -= p.decay * dt;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        p.vx *= (1 - 2.2 * dt); p.vy *= (1 - 2.2 * dt);
+        if (p.kind === "foam") p.r += 6 * dt;
+      }
+    }
+
+    /* ---------------- 工具作用（只改接触半径内的网格） ---------------- */
+    const pointer = { down: false, wx: 0, wy: 0, sx: 0, sy: 0, speed: 0, lastX: 0, lastY: 0 };
+    function toolRadius() {
+      let r = TOOLS[S.tool].radius;
+      if (S.tool === "brush" && S.owned.bigbrush) r *= 1.4;
+      if (S.tool === "spray" && S.owned.foamplus) r *= 1.35;
+      if (S.tool === "fluff" && S.owned.softcomb) r *= 1.3;
+      return r;
+    }
+    function applyTool(dt) {
+      if (!pointer.down || S.mode !== "clean" || S.paused || S.finished) return;
+      const tool = S.tool, R = toolRadius();
+      const gxC = pointer.wx / CELL_W, gyC = pointer.wy / CELL_H;
+      const gr = R / CELL_W;
+      const x0 = Math.max(0, Math.floor(gxC - gr)), x1 = Math.min(GW - 1, Math.ceil(gxC + gr));
+      const y0 = Math.max(0, Math.floor(gyC - gr)), y1 = Math.min(GH - 1, Math.ceil(gyC + gr));
+      const gunMul = S.owned.powergun ? 1.5 : 1;
+      const dryMul = S.owned.turbodry ? 1.6 : 1;
+      const foamMul = S.owned.foamplus ? 1.35 : 1;
+      const combMul = S.owned.softcomb ? 1.4 : 1;
+      let touched = false;
+      for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
+        const dx = gx - gxC, dy = (gy - gyC) * (CELL_H / CELL_W);
+        const d = Math.sqrt(dx * dx + dy * dy) / gr;
+        if (d > 1) continue;
+        const fall = (1 - d * d) * (1 - d * d); // 平滑衰减，边缘柔和
+        const i = gy * GW + gx, k = fall * dt;
+        touched = true;
+        if (tool === "water") {
+          G.dust[i] = Math.max(0, G.dust[i] - 2.3 * gunMul * k);
+          G.foam[i] = Math.max(0, G.foam[i] - 2.0 * gunMul * k);
+          if (G.foam[i] < 0.15) G.stain[i] = Math.max(0, G.stain[i] - 0.16 * gunMul * k / G.hard[i]);
+          G.wet[i] = Math.min(1, G.wet[i] + 1.5 * k);
+        } else if (tool === "spray") {
+          G.foam[i] = Math.min(1, G.foam[i] + 1.5 * foamMul * k);
+          G.wet[i] = Math.min(1, G.wet[i] + 0.3 * k);
+        } else if (tool === "brush") {
+          const withFoam = G.foam[i] > 0.12;
+          G.stain[i] = Math.max(0, G.stain[i] - (withFoam ? 1.15 : 0.34) * k / G.hard[i]);
+          G.dust[i] = Math.max(0, G.dust[i] - 0.4 * k);
+          if (withFoam) G.foam[i] = Math.min(1, G.foam[i] + 0.30 * k); // 刷动搅出更多泡
+          G.wet[i] = Math.min(1, G.wet[i] + 0.10 * k);
+        } else if (tool === "vacuum") {
+          G.wet[i] = Math.max(0, G.wet[i] - 2.1 * dryMul * k);
+          G.foam[i] = Math.max(0, G.foam[i] - 0.5 * k);
+          if (G.wet[i] < 0.05 && G.stain[i] < 0.05) G.dust[i] = Math.max(0, G.dust[i] - 0.3 * k); // 顺带吸走浮毛灰
+        } else if (tool === "fluff") {
+          const rate = G.wet[i] < 0.35 ? 1.0 : 0.25; // 太湿梳不蓬
+          G.fluff[i] = Math.min(1, G.fluff[i] + rate * combMul * k);
+        }
+      }
+      if (touched) layerDirty = true;
+      /* 粒子与音效反馈 */
+      if (tool === "water") {
+        spawnParticles("water", pointer.wx, pointer.wy, 5, 95);
+        if (Math.random() < 0.05) spawnParticles("splash", pointer.wx, pointer.wy, 3, 130);
+      } else if (tool === "spray") {
+        spawnParticles("foam", pointer.wx, pointer.wy, 2, 40);
+        if (Math.random() < 0.10) Snd.pop();
+      } else if (tool === "brush") {
+        if (pointer.speed > 30) spawnParticles("foam", pointer.wx, pointer.wy, 2, 55);
+        Snd.setBrushSpeed(clamp(pointer.speed / 620, 0, 1));
+        if (Math.random() < 0.05) Snd.pop();
+      } else if (tool === "vacuum") {
+        spawnParticles("suck", pointer.wx, pointer.wy, 2, 70);
+      }
+    }
+
+    /* ---------------- 渲染 ---------------- */
+    function drawFloor(g) {
+      const grad = g.createLinearGradient(0, 0, 0, VH);
+      grad.addColorStop(0, "#d9c6a8"); grad.addColorStop(1, "#b28e63");
+      g.fillStyle = grad; g.fillRect(0, 0, VW, VH);
+      g.strokeStyle = "rgba(90,64,36,0.18)"; g.lineWidth = 2;
+      const ph = 64;
+      for (let y = ph; y < VH; y += ph) { g.beginPath(); g.moveTo(0, y); g.lineTo(VW, y); g.stroke(); }
+      g.strokeStyle = "rgba(90,64,36,0.10)";
+      for (let x = 40; x < VW; x += 190) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, VH); g.stroke(); }
+      /* 工作室氛围：左上柔光 + 排水口示意 */
+      const lg = g.createRadialGradient(VW * 0.22, VH * 0.1, 30, VW * 0.22, VH * 0.1, VW * 0.7);
+      lg.addColorStop(0, "rgba(255,250,230,0.35)"); lg.addColorStop(1, "rgba(255,250,230,0)");
+      g.fillStyle = lg; g.fillRect(0, 0, VW, VH);
+    }
+    function drawRug(g) {
+      const s = baseScale() * cam.scale;
+      g.save();
+      g.translate(VW / 2 + cam.ox, VH / 2 + cam.oy);
+      g.scale(s, s);
+      g.translate(-RUG_W / 2, -RUG_H / 2);
+      /* 地面柔和阴影（伪 3D 立体感） */
+      g.save();
+      g.shadowColor = "rgba(40,26,10,0.45)"; g.shadowBlur = 34; g.shadowOffsetY = 16;
+      g.fillStyle = "#8a6c48";
+      rr(g, -6, -2, RUG_W + 12, RUG_H + 14, 20); g.fill();
+      g.restore();
+      /* 地毯厚度：下层深色边 */
+      g.fillStyle = "#6d5136";
+      rr(g, -5, 4, RUG_W + 10, RUG_H + 8, 18); g.fill();
+      g.fillStyle = "#93765a";
+      rr(g, -5, 0, RUG_W + 10, RUG_H + 8, 18); g.fill();
+      /* 流苏：左右两端 */
+      g.strokeStyle = "rgba(240,230,210,0.9)"; g.lineWidth = 2.4; g.lineCap = "round";
+      for (let y = 12; y < RUG_H - 8; y += 11) {
+        const wob = Math.sin(y * 0.7) * 2;
+        g.beginPath(); g.moveTo(-6, y); g.lineTo(-30 - Math.abs(wob), y + wob); g.stroke();
+        g.beginPath(); g.moveTo(RUG_W + 6, y); g.lineTo(RUG_W + 30 + Math.abs(wob), y - wob); g.stroke();
+      }
+      /* 毯面分层合成：图案 → 污渍 → 湿润 → 蓬松高光 → 泡沫 */
+      g.save();
+      rr(g, 0, 0, RUG_W, RUG_H, 16); g.clip();
+      if (cleanCanvas) g.drawImage(cleanCanvas, 0, 0);
+      g.imageSmoothingEnabled = true;
+      g.drawImage(dirtC, 0, 0, RUG_W, RUG_H);
+      g.drawImage(wetC, 0, 0, RUG_W, RUG_H);
+      /* 蓬松恢复后整体色泽更鲜亮：按平均整理度轻微提亮 */
+      g.globalCompositeOperation = "overlay";
+      g.globalAlpha = clamp(MS.fluffAvg * 0.22, 0, 0.22);
+      g.fillStyle = "#ffffff";
+      g.fillRect(0, 0, RUG_W, RUG_H);
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1;
+      g.drawImage(foamC, 0, 0, RUG_W, RUG_H);
+      /* 湿润反光 */
+      if (MS.wetAvg > 0.02) {
+        const wg = g.createLinearGradient(0, 0, RUG_W, RUG_H);
+        wg.addColorStop(0, "rgba(255,255,255,0.10)"); wg.addColorStop(0.5, "rgba(255,255,255,0)");
+        wg.addColorStop(1, "rgba(255,255,255,0.07)");
+        g.globalAlpha = clamp(MS.wetAvg * 1.6, 0, 0.5);
+        g.fillStyle = wg; g.fillRect(0, 0, RUG_W, RUG_H);
+        g.globalAlpha = 1;
+      }
+      g.restore();
+      /* 包边 */
+      g.strokeStyle = "rgba(70,48,26,0.35)"; g.lineWidth = 3;
+      rr(g, 1.5, 1.5, RUG_W - 3, RUG_H - 3, 15); g.stroke();
+      g.strokeStyle = "rgba(255,255,255,0.20)"; g.lineWidth = 1.2;
+      rr(g, 5, 5, RUG_W - 10, RUG_H - 10, 12); g.stroke();
+      /* 粒子（世界坐标） */
+      for (const p of particles) {
+        const a = clamp(p.life, 0, 1);
+        if (p.kind === "water") {
+          g.fillStyle = "rgba(140,215,255," + (0.75 * a) + ")";
+          g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
+        } else if (p.kind === "splash") {
+          g.strokeStyle = "rgba(170,225,255," + (0.6 * a) + ")"; g.lineWidth = 1.6;
+          g.beginPath(); g.arc(p.x, p.y, p.r * 2.2, 0, 7); g.stroke();
+        } else if (p.kind === "foam") {
+          g.fillStyle = "rgba(255,255,255," + (0.85 * a) + ")";
+          g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
+          g.fillStyle = "rgba(210,235,255," + (0.5 * a) + ")";
+          g.beginPath(); g.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.45, 0, 7); g.fill();
+        } else if (p.kind === "suck") {
+          g.strokeStyle = "rgba(120,190,235," + (0.55 * a) + ")"; g.lineWidth = 1.4;
+          g.beginPath(); g.arc(p.x, p.y, p.r * 1.8, 0, 7); g.stroke();
+        }
+      }
+      /* 工具作用范围指示圈 */
+      if (pointer.inside && S.mode === "clean" && !S.paused && !S.finished) {
+        const R = toolRadius();
+        g.strokeStyle = pointer.down ? "rgba(14,149,148,0.85)" : "rgba(255,255,255,0.75)";
+        g.lineWidth = 2.2;
+        g.setLineDash([8, 6]);
+        g.beginPath(); g.arc(pointer.wx, pointer.wy, R, 0, 7); g.stroke();
+        g.setLineDash([]);
+        drawToolHead(g, pointer.wx, pointer.wy, R);
+      }
+      g.restore();
+    }
+    function drawToolHead(g, wx, wy, R) {
+      g.save();
+      g.translate(wx, wy);
+      g.shadowColor = "rgba(30,20,8,0.4)"; g.shadowBlur = 8; g.shadowOffsetY = 5;
+      if (S.tool === "water") {
+        g.fillStyle = "#2b6cb0";
+        rr(g, -10, -46, 20, 34, 7); g.fill();
+        g.fillStyle = "#90cdf4";
+        rr(g, -5, -14, 10, 10, 3); g.fill();
+        if (pointer.down) {
+          g.shadowBlur = 0;
+          const grad = g.createLinearGradient(0, -6, 0, 16);
+          grad.addColorStop(0, "rgba(160,220,255,0.85)"); grad.addColorStop(1, "rgba(160,220,255,0.05)");
+          g.fillStyle = grad;
+          g.beginPath(); g.moveTo(-4, -6); g.lineTo(4, -6); g.lineTo(R * 0.72, 16); g.lineTo(-R * 0.72, 16); g.closePath(); g.fill();
+        }
+      } else if (S.tool === "spray") {
+        g.fillStyle = "#e53e6b";
+        rr(g, -11, -40, 22, 30, 6); g.fill();
+        g.fillStyle = "#fbd38d"; rr(g, -6, -48, 12, 9, 3); g.fill();
+        g.fillStyle = "#fff"; rr(g, -7, -34, 14, 12, 3); g.fill();
+      } else if (S.tool === "brush") {
+        g.fillStyle = "#b7791f";
+        rr(g, -9, -50, 18, 30, 8); g.fill();
+        g.fillStyle = "#2b6cb0";
+        rr(g, -R * 0.62, -20, R * 1.24, 12, 5); g.fill();
+        g.strokeStyle = "#e2e8f0"; g.lineWidth = 2;
+        for (let x = -R * 0.55; x <= R * 0.55; x += 6) {
+          g.beginPath(); g.moveTo(x, -8); g.lineTo(x, 1); g.stroke();
+        }
+      } else if (S.tool === "vacuum") {
+        g.fillStyle = "#4a5568";
+        rr(g, -R * 0.7, -16, R * 1.4, 15, 7); g.fill();
+        g.fillStyle = "#718096"; rr(g, -6, -38, 12, 24, 5); g.fill();
+        g.fillStyle = "#90cdf4"; rr(g, -R * 0.7, -4, R * 1.4, 4, 2); g.fill();
+      } else if (S.tool === "fluff") {
+        g.fillStyle = "#805ad5";
+        rr(g, -7, -46, 14, 26, 6); g.fill();
+        g.strokeStyle = "#d6bcfa"; g.lineWidth = 2.4;
+        for (let x = -R * 0.5; x <= R * 0.5; x += 7) {
+          g.beginPath(); g.moveTo(x, -20); g.lineTo(x, -4); g.stroke();
+        }
+        g.strokeStyle = "#805ad5"; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(-R * 0.58, -20); g.lineTo(R * 0.58, -20); g.stroke();
+      }
+      g.restore();
+    }
+    function render() {
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if (layerDirty) rebuildLayers();
+      drawFloor(ctx);
+      drawRug(ctx);
+    }
+
+    /* 截取当前毯面（结算对比图用） */
+    function snapshotRug(dest) {
+      const g = dest.getContext("2d");
+      const w = dest.width, h = dest.height, pad = 34;
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#d9c6a8"); grad.addColorStop(1, "#b28e63");
+      g.fillStyle = grad; g.fillRect(0, 0, w, h);
+      const sw = w - pad * 2, sh = h - pad * 2;
+      g.save();
+      g.shadowColor = "rgba(40,26,10,0.4)"; g.shadowBlur = 22; g.shadowOffsetY = 10;
+      g.fillStyle = "#93765a"; rr(g, pad, pad, sw, sh, 16); g.fill();
+      g.restore();
+      g.save();
+      rr(g, pad, pad, sw, sh, 14); g.clip();
+      if (cleanCanvas) g.drawImage(cleanCanvas, pad, pad, sw, sh);
+      g.imageSmoothingEnabled = true;
+      g.drawImage(dirtC, pad, pad, sw, sh);
+      g.drawImage(wetC, pad, pad, sw, sh);
+      g.drawImage(foamC, pad, pad, sw, sh);
+      g.restore();
+      g.strokeStyle = "rgba(70,48,26,0.35)"; g.lineWidth = 2.5;
+      rr(g, pad + 1, pad + 1, sw - 2, sh - 2, 13); g.stroke();
+    }
+
+    /* ---------------- 输入：鼠标 / 触屏 / 捏合 ---------------- */
+    const activePointers = new Map();
+    let pinchDist = 0, panLast = null;
+    function evtPos(e) {
+      const r = cv.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    cv.addEventListener("pointerdown", (e) => {
+      Snd.ensure();
+      const p = evtPos(e);
+      activePointers.set(e.pointerId, p);
+      cv.setPointerCapture(e.pointerId);
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        pinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        pointer.down = false; Snd.stopTool();
+        panLast = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        return;
+      }
+      if (S.mode === "view") {
+        panLast = p;
+      } else {
+        const w = screenToWorld(p.x, p.y);
+        pointer.down = true; pointer.wx = w.x; pointer.wy = w.y;
+        pointer.lastX = w.x; pointer.lastY = w.y; pointer.speed = 0;
+        pointer.inside = true;
+        Snd.startTool(S.tool);
+      }
+    });
+    cv.addEventListener("pointermove", (e) => {
+      const p = evtPos(e);
+      const had = activePointers.has(e.pointerId);
+      activePointers.set(e.pointerId, p);
+      if (activePointers.size === 2) {
+        const pts = [...activePointers.values()];
+        const nd = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        if (pinchDist > 0) zoomAt(mid.x, mid.y, nd / pinchDist);
+        if (panLast) { cam.ox += mid.x - panLast.x; cam.oy += mid.y - panLast.y; clampCam(); }
+        pinchDist = nd; panLast = mid;
+        return;
+      }
+      if (!had && S.mode === "view") return;
+      if (S.mode === "view") {
+        if (panLast && e.buttons) { cam.ox += p.x - panLast.x; cam.oy += p.y - panLast.y; clampCam(); }
+        panLast = p;
+        return;
+      }
+      const w = screenToWorld(p.x, p.y);
+      const dx = w.x - pointer.lastX, dy = w.y - pointer.lastY;
+      pointer.speed = lerp(pointer.speed, Math.sqrt(dx * dx + dy * dy) * 60, 0.5);
+      pointer.lastX = w.x; pointer.lastY = w.y;
+      pointer.wx = w.x; pointer.wy = w.y; pointer.inside = true;
+    });
+    function endPointer(e) {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) { pinchDist = 0; panLast = null; }
+      if (activePointers.size === 0) {
+        if (pointer.down) { pointer.down = false; Snd.stopTool(); }
+      }
+    }
+    cv.addEventListener("pointerup", endPointer);
+    cv.addEventListener("pointercancel", endPointer);
+    cv.addEventListener("pointerleave", () => { pointer.inside = false; });
+    cv.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const p = evtPos(e);
+      zoomAt(p.x, p.y, e.deltaY < 0 ? 1.12 : 0.89);
+    }, { passive: false });
+    cv.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    /* ---------------- 主循环 ---------------- */
+    let lastT = performance.now(), metricTimer = 0, diffuseTimer = 0, playTimer = 0;
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+      if (!S.playing || S.paused) return;
+      applyTool(dt);
+      stepParticles(dt);
+      diffuseTimer += dt;
+      if (diffuseTimer > 0.45) { diffuseTimer = 0; if (MS.foamAvg > 0.005) diffuseFoam(); }
+      metricTimer += dt;
+      if (metricTimer > 0.3) {
+        metricTimer = 0;
+        computeMetrics();
+        updateHUD();
+      }
+      playTimer += dt;
+      if (playTimer > 1) { playTimer = 0; S.playTime++; }
+      render();
+    }
+    requestAnimationFrame(loop);
+    </script>
+
+    <script>
+    "use strict";
+    /* ============================================================
+       UI 接线：界面切换、工具栏、关卡/图鉴/商店/设置、结算
+       ============================================================ */
+    let toastTimer = null;
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+    function fmtTime(sec) { return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0"); }
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+    }
+    function openModal(id) { $(id).classList.add("show"); }
+    function closeModal(id) { $(id).classList.remove("show"); }
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+    function refreshCoins() {
+      $("homeCoins").textContent = S.coins;
+      $("gameCoins").textContent = S.coins;
+      $("shopCoins").textContent = S.coins;
+    }
+
+    /* ---------- 任务建议（自由切换工具，这里只给建议） ---------- */
+    let recTool = "water";
+    function currentAdvice() {
+      if (MS.progress >= 97) return { tool: null, text: "太干净了！点「完成清洁」结算吧" };
+      if (MS.dustAvg > 0.20) return { tool: "water", text: "用水枪冲掉表面灰尘" };
+      if (MS.stainAvg > 0.035 && MS.foamCov < 40) return { tool: "spray", text: "喷洒清洁剂，铺上一层泡沫" };
+      if (MS.stainAvg > 0.035) return { tool: "brush", text: "用刷子反复刷洗，分解污渍" };
+      if (MS.foamAvg > 0.045) return { tool: "water", text: "用水枪冲走泡沫和污水" };
+      if (MS.wetAvg > 0.085) return { tool: "vacuum", text: "用吸水机吸走残留水分" };
+      if (MS.fluffAvg < 0.68) return { tool: "fluff", text: "用整理器梳顺绒毛，恢复蓬松" };
+      return { tool: null, text: "差不多了，点「完成清洁」结算吧" };
+    }
+    function updateHUD() {
+      $("progressPct").textContent = MS.progress + "%";
+      $("progressFill").style.width = MS.progress + "%";
+      const adv = currentAdvice();
+      recTool = adv.tool;
+      $("taskText").textContent = adv.text;
+      $("taskSub").textContent = LEVELS[S.level].task;
+      document.querySelectorAll(".tool-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tool === S.tool);
+        b.classList.toggle("recommended", b.dataset.tool === recTool);
+      });
+    }
+
+    /* ---------- 工具栏 ---------- */
+    function buildToolbar() {
+      const bar = $("toolbar");
+      bar.innerHTML = "";
+      TOOL_ORDER.forEach(id => {
+        const b = document.createElement("button");
+        b.className = "tool-btn"; b.dataset.tool = id;
+        b.innerHTML = TOOL_ICONS[id] + '<span class="tname">' + TOOLS[id].name + '</span><span class="tdesc">' + TOOLS[id].desc + "</span>";
+        b.addEventListener("click", () => {
+          S.tool = id;
+          if (pointer.down) Snd.startTool(id);
+          updateHUD();
+        });
+        bar.appendChild(b);
+      });
+    }
+
+    /* ---------- 模式与视角 ---------- */
+    function setMode(m) {
+      S.mode = m;
+      $("modeCleanBtn").classList.toggle("on", m === "clean");
+      $("modeViewBtn").classList.toggle("on", m === "view");
+      $("modeHint").textContent = m === "clean" ? "按住拖动清洁 · 滚轮 / 双指缩放" : "拖动平移画面 · 滚轮 / 双指缩放";
+      if (m === "view" && pointer.down) { pointer.down = false; Snd.stopTool(); }
+    }
+    $("modeCleanBtn").addEventListener("click", () => setMode("clean"));
+    $("modeViewBtn").addEventListener("click", () => setMode("view"));
+    $("resetViewBtn").addEventListener("click", resetView);
+    $("zoomInBtn").addEventListener("click", () => zoomAt(VW / 2, VH / 2, 1.25));
+    $("zoomOutBtn").addEventListener("click", () => zoomAt(VW / 2, VH / 2, 0.8));
+
+    /* ---------- 缩略图（菜单卡片 / 首页主图） ---------- */
+    function drawThumb(canvas, idx, dirty) {
+      const lv = LEVELS[idx], g = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height, pad = Math.round(w * 0.045);
+      const grad = g.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, "#d9c6a8"); grad.addColorStop(1, "#b28e63");
+      g.fillStyle = grad; g.fillRect(0, 0, w, h);
+      g.save();
+      g.shadowColor = "rgba(40,26,10,0.4)"; g.shadowBlur = 16; g.shadowOffsetY = 7;
+      g.fillStyle = "#93765a"; rr(g, pad, pad, w - pad * 2, h - pad * 2, 14); g.fill();
+      g.restore();
+      drawPattern(g, lv, pad, pad, w - pad * 2, h - pad * 2, lv.seed);
+      if (dirty) {
+        const rnd = mulberry32(lv.seed + 99);
+        g.save(); rr(g, pad, pad, w - pad * 2, h - pad * 2, 14); g.clip();
+        g.fillStyle = "rgba(112,98,78,0.34)"; g.fillRect(pad, pad, w - pad * 2, h - pad * 2);
+        lv.stains.forEach(([type, count]) => {
+          const c = STAIN_TYPES[type].c;
+          for (let k = 0; k < count; k++) {
+            const bx = pad + (0.12 + rnd() * 0.76) * (w - pad * 2);
+            const by = pad + (0.14 + rnd() * 0.72) * (h - pad * 2);
+            const br = (0.08 + rnd() * 0.12) * w;
+            const rg = g.createRadialGradient(bx, by, 2, bx, by, br);
+            rg.addColorStop(0, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0.75)");
+            rg.addColorStop(1, "rgba(" + c[0] + "," + c[1] + "," + c[2] + ",0)");
+            g.fillStyle = rg;
+            g.beginPath(); g.arc(bx, by, br, 0, 7); g.fill();
+          }
+        });
+        g.restore();
+      }
+      g.strokeStyle = "rgba(70,48,26,0.35)"; g.lineWidth = 2.5;
+      rr(g, pad + 1, pad + 1, w - pad * 2 - 2, h - pad * 2 - 2, 12); g.stroke();
+    }
+    function drawHero() {
+      const idx = Math.min(S.unlocked - 1, LEVELS.length - 1);
+      drawThumb($("heroCanvas"), idx, true);
+      $("heroName").textContent = LEVELS[idx].name;
+      $("heroMeta").textContent = LEVELS[idx].task;
+    }
+
+    /* ---------- 关卡流程 ---------- */
+    function startLevel(idx) {
+      S.level = idx; S.tool = "water"; S.finished = false; S.paused = false;
+      S.playTime = 0; S.playing = true;
+      particles.length = 0;
+      genLevel(idx);
+      resetView();
+      setMode("clean");
+      buildToolbar();
+      $("levelChip").textContent = "第 " + (idx + 1) + " 关 · " + LEVELS[idx].name;
+      refreshCoins();
+      updateHUD();
+      showScreen("screen-game");
+      fitCanvas();
+      rebuildLayers();
+      snapshotRug($("beforeCanvas"));
+      render();
+      if (idx === 0 && !S.tutorialDone) startTutorial();
+      else $("tutCard").hidden = true;
+    }
+    function finishLevel() {
+      if (MS.progress < 85) {
+        toast("还差一点：当前清洁度 " + MS.progress + "%，达到 85% 就能结算");
+        return;
+      }
+      S.finished = true; pointer.down = false; Snd.stopTool();
+      computeMetrics();
+      rebuildLayers();
+      const pct = MS.progress;
+      const stars = pct >= 97 ? 3 : pct >= 92 ? 2 : 1;
+      const gain = Math.round(LEVELS[S.level].reward * pct / 100) + (stars - 1) * 20;
+      S.coins += gain;
+      const prevBest = S.best[S.level] || 0;
+      if (stars > prevBest) S.best[S.level] = stars;
+      if (pct > (S.bestClean[S.level] || 0)) S.bestClean[S.level] = pct;
+      if (S.level + 2 > S.unlocked && S.level + 1 < LEVELS.length) S.unlocked = S.level + 2;
+      snapshotRug($("afterCanvas"));
+      setCompare(50);
+      $("resultStars").innerHTML = [1, 2, 3].map(i => '<span class="' + (i <= stars ? "" : "off") + '">★</span>').join("");
+      $("statClean").textContent = pct + "%";
+      $("statCoins").textContent = "+" + gain;
+      $("statTime").textContent = fmtTime(S.playTime);
+      $("nextBtn").style.display = S.level + 1 < LEVELS.length ? "" : "none";
+      refreshCoins();
+      openModal("resultModal");
+      Snd.chime();
+      setTimeout(() => Snd.coin(), 350);
+    }
+    function goHome() {
+      S.playing = false; S.paused = false; pointer.down = false; Snd.stopTool();
+      closeModal("pauseModal"); closeModal("resultModal");
+      drawHero(); refreshCoins();
+      showScreen("screen-home");
+    }
+
+    /* ---------- 前后对比滑杆 ---------- */
+    function setCompare(pct) {
+      pct = clamp(pct, 0, 100);
+      $("beforeWrap").style.width = pct + "%";
+      $("compareDivider").style.left = pct + "%";
+    }
+    (function () {
+      const box = $("compareBox");
+      let dragging = false;
+      const move = (e) => {
+        const r = box.getBoundingClientRect();
+        const cx = (e.touches ? e.touches[0].clientX : e.clientX);
+        setCompare((cx - r.left) / r.width * 100);
+      };
+      box.addEventListener("pointerdown", (e) => { dragging = true; box.setPointerCapture(e.pointerId); move(e); });
+      box.addEventListener("pointermove", (e) => { if (dragging) move(e); });
+      box.addEventListener("pointerup", () => dragging = false);
+      box.addEventListener("pointercancel", () => dragging = false);
+    })();
+
+    /* ---------- 关卡 / 图鉴 / 商店 ---------- */
+    function cardCanvas(idx, dirty) {
+      const c = mkCanvas(360, 250);
+      drawThumb(c, idx, dirty);
+      return c;
+    }
+    function renderLevels() {
+      const grid = $("levelsGrid"); grid.innerHTML = "";
+      LEVELS.forEach((lv, i) => {
+        const locked = i >= S.unlocked;
+        const card = document.createElement(locked ? "div" : "button");
+        card.className = "card" + (locked ? " locked" : " playable");
+        card.appendChild(cardCanvas(i, true));
+        const body = document.createElement("div"); body.className = "card-body";
+        let html = '<div class="card-name">第 ' + (i + 1) + " 关 · " + lv.name + '</div>' +
+          '<div class="card-meta">' + lv.diff + " · 奖励 " + lv.reward + " 金币<br/>" + lv.task + "</div>";
+        if (locked) html += '<span class="lock-tag">🔒 完成上一关解锁</span>';
+        else if (S.best[i]) html += '<div class="stars">' + "★".repeat(S.best[i]) + "☆".repeat(3 - S.best[i]) + "</div>";
+        body.innerHTML = html;
+        card.appendChild(body);
+        if (!locked) card.addEventListener("click", () => { closeModal("levelsModal"); startLevel(i); });
+        grid.appendChild(card);
+      });
+    }
+    function renderGallery() {
+      const grid = $("galleryGrid"); grid.innerHTML = "";
+      let any = false;
+      LEVELS.forEach((lv, i) => {
+        if (!S.best[i]) return;
+        any = true;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.appendChild(cardCanvas(i, false));
+        const body = document.createElement("div"); body.className = "card-body";
+        body.innerHTML = '<div class="card-name">' + lv.name + '</div>' +
+          '<div class="card-meta">最佳清洁度 ' + (S.bestClean[i] || 0) + '%</div>' +
+          '<div class="stars">' + "★".repeat(S.best[i]) + "☆".repeat(3 - S.best[i]) + "</div>";
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+      if (!any) grid.innerHTML = '<p class="hint" style="grid-column:1/-1;">还没有收藏。洗干净第一张毯子，它就会出现在这里。</p>';
+    }
+    function renderShop() {
+      refreshCoins();
+      const list = $("shopList"); list.innerHTML = "";
+      SHOP.forEach(item => {
+        const owned = !!S.owned[item.id];
+        const afford = S.coins >= item.price;
+        const row = document.createElement("div"); row.className = "shop-item";
+        row.innerHTML = '<div class="sicon">' + TOOL_ICONS[item.icon] + '</div>' +
+          '<div class="sbody"><div class="sname">' + item.name + '</div><div class="sdesc">' + item.desc + "</div></div>";
+        const btn = document.createElement("button");
+        btn.className = "buy-btn";
+        btn.textContent = owned ? "已拥有" : item.price + " 金币";
+        btn.disabled = owned || !afford;
+        if (!owned && !afford) btn.textContent = "金币不足 · " + item.price;
+        btn.addEventListener("click", () => {
+          if (S.coins < item.price || S.owned[item.id]) return;
+          S.coins -= item.price; S.owned[item.id] = true;
+          Snd.coin(); renderShop();
+        });
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+    }
+
+    /* ---------- 新手教学 ---------- */
+    const TUT = [
+      "欢迎来到 RUG SPA！这张地毯脏透了，我们一步步把它洗干净。",
+      "先选「高压水枪」：在地毯上按住拖动，灰尘会被冲走，毯面会变湿。",
+      "再用喷壶铺泡沫，用刷子来回刷洗——有泡沫的地方，污渍分解得更快。",
+      "刷完后用水枪冲走泡沫污水，再用吸水机吸干，最后用整理器把绒毛梳蓬松。",
+      "想看细节？切到「浏览模式」拖动画面，或用滚轮 / 双指缩放；右上角按钮可恢复默认视角。开洗吧！",
+    ];
+    let tutIdx = 0;
+    function showTut() {
+      $("tutStepLabel").textContent = "新手教学 " + (tutIdx + 1) + " / " + TUT.length;
+      $("tutText").textContent = TUT[tutIdx];
+      $("tutNext").textContent = tutIdx === TUT.length - 1 ? "开始清洗" : "下一步";
+    }
+    function startTutorial() { tutIdx = 0; $("tutCard").hidden = false; showTut(); }
+    function endTutorial() { S.tutorialDone = true; $("tutCard").hidden = true; }
+    $("tutNext").addEventListener("click", () => { tutIdx++; if (tutIdx >= TUT.length) endTutorial(); else showTut(); });
+    $("tutSkip").addEventListener("click", endTutorial);
+
+    /* ---------- 声音设置 ---------- */
+    function syncSoundUI() {
+      $("soundToggle").checked = S.sound;
+      $("musicToggle").checked = S.music;
+      $("volRange").value = Math.round(S.volume * 100);
+      $("soundOnIcon").style.display = S.sound ? "" : "none";
+      $("soundOffIcon").style.display = S.sound ? "none" : "";
+    }
+    function toggleSound() {
+      S.sound = !S.sound;
+      if (!S.sound) Snd.stopTool();
+      Snd.ensure(); Snd.applyVolume(); syncSoundUI();
+    }
+    $("soundBtn").addEventListener("click", toggleSound);
+    $("homeSoundBtn").addEventListener("click", () => { syncSoundUI(); openModal("settingsModal"); });
+    $("soundToggle").addEventListener("change", (e) => { S.sound = e.target.checked; if (!S.sound) Snd.stopTool(); Snd.ensure(); Snd.applyVolume(); syncSoundUI(); });
+    $("musicToggle").addEventListener("change", (e) => {
+      S.music = e.target.checked; Snd.ensure();
+      if (S.music) Snd.startMusic(); else Snd.stopMusic();
+      Snd.applyVolume();
+    });
+    $("volRange").addEventListener("input", (e) => { S.volume = e.target.value / 100; Snd.ensure(); Snd.applyVolume(); });
+    $("testSoundBtn").addEventListener("click", () => { Snd.ensure(); Snd.chime(); });
+
+    /* ---------- 顶部与菜单按钮 ---------- */
+    $("startBtn").addEventListener("click", () => { Snd.ensure(); startLevel(Math.min(S.unlocked - 1, LEVELS.length - 1) === 0 && !S.best[0] ? 0 : Math.min(S.unlocked - 1, LEVELS.length - 1)); });
+    $("levelsBtn").addEventListener("click", () => { renderLevels(); openModal("levelsModal"); });
+    $("galleryBtn").addEventListener("click", () => { renderGallery(); openModal("galleryModal"); });
+    $("shopBtn").addEventListener("click", () => { renderShop(); openModal("shopModal"); });
+    $("settingsBtn").addEventListener("click", () => { syncSoundUI(); openModal("settingsModal"); });
+    $("backBtn").addEventListener("click", goHome);
+    $("restartBtn").addEventListener("click", () => startLevel(S.level));
+    $("finishBtn").addEventListener("click", finishLevel);
+    $("pauseBtn").addEventListener("click", () => { S.paused = true; pointer.down = false; Snd.stopTool(); openModal("pauseModal"); });
+    $("resumeBtn").addEventListener("click", () => { S.paused = false; closeModal("pauseModal"); });
+    $("pauseRestartBtn").addEventListener("click", () => { closeModal("pauseModal"); startLevel(S.level); });
+    $("pauseHomeBtn").addEventListener("click", goHome);
+    $("againBtn").addEventListener("click", () => { closeModal("resultModal"); startLevel(S.level); });
+    $("resultHomeBtn").addEventListener("click", goHome);
+    $("nextBtn").addEventListener("click", () => { closeModal("resultModal"); if (S.level + 1 < LEVELS.length) startLevel(S.level + 1); else goHome(); });
+
+    /* ---------- 初始化 ---------- */
+    buildToolbar();
+    refreshCoins();
+    syncSoundUI();
+    drawHero();
+    fitCanvas();
+    </script>
+  </body>
+</html>
